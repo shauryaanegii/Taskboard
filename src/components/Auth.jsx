@@ -46,7 +46,13 @@ export default function Auth() {
         )}
         <label>
           Email
-          <input name="email" type="email" required autoComplete="email" />
+          <input
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            pattern={signingUp ? '[A-Za-z][^@]*@.+' : undefined}
+            title={signingUp ? 'Email must start with a letter.' : undefined}/>
         </label>
         <label>
           Password
